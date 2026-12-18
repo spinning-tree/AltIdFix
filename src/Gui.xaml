@@ -1,0 +1,69 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AltIdFix" Width="980" Height="620" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterScreen">
+  <Grid Margin="12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Toolbar -->
+    <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,10">
+      <TextBlock Text="OU" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ComboBox x:Name="OuCombo" Width="320" DisplayMemberPath="Label" VerticalContentAlignment="Center"/>
+      <CheckBox x:Name="EnabledOnly" Content="Enabled only" IsChecked="True"
+                VerticalAlignment="Center" Margin="14,0,0,0"/>
+      <Button x:Name="ExportBtn" Content="Export CSV" DockPanel.Dock="Right" Width="100" Height="28"
+              IsEnabled="False"/>
+      <Button x:Name="ScanBtn" Content="Scan" DockPanel.Dock="Right" Width="100" Height="28"
+              Margin="0,0,8,0" FontWeight="SemiBold"/>
+    </DockPanel>
+
+    <!-- Progress -->
+    <ProgressBar x:Name="Progress" Grid.Row="1" Height="6" Minimum="0" Maximum="100" Value="0"
+                 Margin="0,0,0,10"/>
+
+    <!-- Errors grid and empty/OK message -->
+    <Grid Grid.Row="2">
+      <DataGrid x:Name="ErrorsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="110"/>
+          <DataGridTextColumn Header="User" Binding="{Binding User}" Width="160"/>
+          <DataGridTextColumn Header="Attribute" Binding="{Binding Attribute}" Width="140"/>
+          <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*"/>
+          <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock x:Name="CenterMsg" Text="Choose an OU and click Scan"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Foreground="Gray" IsHitTestVisible="False"/>
+    </Grid>
+
+    <!-- Warning: users without mail -->
+    <StackPanel x:Name="WarnPanel" Grid.Row="3" Visibility="Collapsed" Margin="0,10,0,0">
+      <Border Background="#FFF4CE" BorderBrush="#E5C365" BorderThickness="1" Padding="10,6">
+        <DockPanel>
+          <Button x:Name="ShowListBtn" Content="Show list" DockPanel.Dock="Right" Padding="10,2"/>
+          <TextBlock x:Name="WarnText" VerticalAlignment="Center" Foreground="#6B4E00"/>
+        </DockPanel>
+      </Border>
+      <DataGrid x:Name="NoMailGrid" Visibility="Collapsed" Height="140" AutoGenerateColumns="False"
+                IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="User" Binding="{Binding User}" Width="200"/>
+          <DataGridTextColumn Header="UPN" Binding="{Binding Upn}" Width="*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </StackPanel>
+
+    <!-- Status bar -->
+    <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,8,0,0" Foreground="Gray"
+               Text="Ready"/>
+  </Grid>
+</Window>
