@@ -3,6 +3,8 @@
 A lightweight, read-only IdFix alternative for Microsoft 365 directory synchronization. It scans Active Directory for the values that break a sync to Microsoft 365 (duplicate or invalid `mail`, `proxyAddresses`, `sAMAccountName` and UPN values) and lists them in a single window.
 
 > **Not affiliated with or endorsed by Microsoft.** IdFix is a Microsoft tool. AltIdFix is an independent project with no relation to it.
+>
+> Microsoft deprecated IdFix as of June 30, 2026 and archived its repository ([microsoft/idfix](https://github.com/microsoft/idfix)). It receives no further fixes or support.
 
 ## Why
 
@@ -25,17 +27,15 @@ Before syncing an on-premises domain with Microsoft 365 (Entra Connect), some at
 
 |  | IdFix | AltIdFix |
 |---|---|---|
-| Purpose | Find and fix directory errors | Find directory errors |
-| Edits AD from the tool | Yes | No, read-only |
-| Object types | Users, groups and contacts | Users |
-| Duplicate checks (`mail`, `proxyAddresses`, `sAMAccountName`) | Yes | Yes |
-| Invalid characters, formats and lengths | Yes | Yes (the common cases, see below) |
-| Non-routable UPN suffix (`.local`) warning | No dedicated check | Yes |
-| Users without `mail` | No | Warning with the list |
-| Interface | Grid with per-object edit and apply | One window, errors only |
-| Export | Yes | CSV |
+| Status | Deprecated (June 30, 2026), repository archived | Maintained |
+| Edits AD from the tool | Yes, edit and apply in the grid | No, read-only |
+| Duplicate `mail` and `proxyAddresses` checks | Yes | Yes |
+| Missing `displayName` check | Yes | No |
+| Interface | Grid with per-object edit | One window, errors only |
 
-IdFix covers more object types and attributes and can apply fixes. AltIdFix is a smaller tool for a quick pre-sync check. If you need to fix values in bulk from a tool, use IdFix.
+AltIdFix also checks non-routable UPN suffixes and lists users without a `mail` address. This table doesn't compare those two points with IdFix.
+
+IdFix could apply fixes from the tool. AltIdFix is a smaller, maintained tool for a quick pre-sync check: it reports the problems and leaves the fixes to you.
 
 ## Requirements
 
